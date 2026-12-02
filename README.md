@@ -1,2 +1,2 @@
-# Tasty Budget 0.1
-Static Baltic meal planner. Run `python -m http.server 8000` and `npm test` (Node 18+). Demo prices only; three sample meals; budget checked but not enforced. Local storage, no sync. No browser QA yet. Next: authorized price feeds, recipes, budget optimization and PWA icons. No paid infrastructure.
+# Tasty Budget v0.4.0
+Run python -m http.server 8000; npm test (Node 18+). Five locales, three countries, family profiles, exclusions, diet, pantry, budget search, 114 generated ingredient combinations (not verified recipes). Demo prices only. Age 3+; portion multiplier manually chosen, not nutritional advice. Four modeled allergens only; unknown allergens and cross-contact not verified. Shared menu applies all family restrictions. Budget heuristic searches 12 variety levels, not global optimum. Local data only, no migration from v0.1. Browser QA pending. No paid dependencies.
