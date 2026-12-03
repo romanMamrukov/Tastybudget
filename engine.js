@@ -36,3 +36,680 @@ if(basket.total<=budget&&(!best||candidate.variety>best.variety||candidate.varie
 for(const [id,slot,ru,en,items,equipment,steps] of [["cold-apple","breakfast","Яблоко с бананом","Apple and banana bowl",{"apple":180,"banana":180},[],"Нарезать фрукты и перемешать."],["cold-beans","main","Салат из фасоли и моркови","Bean and carrot salad",{"beans":220,"carrot":100,"oil":10},[],"Промыть готовую консервированную фасоль, натереть морковь, смешать с маслом."],["micro-oats","breakfast","Овсянка с бананом","Microwave banana oats",{"oats":80,"banana":120},["microwave"],"Добавить 200 мл воды к овсянке в глубокой миске, готовить в микроволновке до мягкости, перемешать с бананом."],["micro-potato","main","Картофель с фасолью","Microwave potato with beans",{"potato":300,"beans":180,"oil":10},["microwave"],"Проколоть картофель, готовить в микроволновке до мягкости, разрезать и добавить промытую готовую консервированную фасоль и масло."],["oven-potato","main","Запечённый картофель с морковью","Roasted potatoes and carrots",{"potato":300,"carrot":150,"oil":15},["oven"],"Нарезать овощи, смешать с маслом и запекать при 200 °C до мягкости."],["oven-oats","breakfast","Запечённая овсянка с яблоком","Baked apple oats",{"oats":80,"apple":150},["oven"],"Смешать овсянку с яблоком и 180 мл воды, запекать при 180 °C до мягкости."]]){add(id,slot,items);Object.assign(catalog.at(-1),{title:{ru,en},equipment,steps});}
 
 for(const [id,slot,ru,en,items,equipment,steps] of [["cold-yogurt","breakfast","Йогурт с яблоком","Apple yogurt",{"yogurt":200,"apple":150},[],"Нарезать яблоко и смешать с йогуртом."],["cold-bread","breakfast","Хлеб с томатами","Tomato bread",{"bread":100,"tomato":150,"oil":10},[],"Нарезать томаты, выложить на хлеб, добавить масло."],["cold-peas","main","Салат с горошком и капустой","Pea cabbage salad",{"peas":180,"cabbage":150,"oil":10},[],"Смешать готовый консервированный горошек с нарезанной капустой и маслом."],["cold-tomato","main","Салат из томатов и фасоли","Tomato bean salad",{"tomato":200,"beans":200,"oil":10},[],"Смешать томаты с промытой консервированной фасолью и маслом."],["micro-rice","main","Рис с горошком","Microwave rice with peas",{"rice":90,"peas":150,"oil":10},["microwave"],"Приготовить рис с водой в подходящей посуде по инструкции упаковки, добавить готовый горошек."],["oven-rice","breakfast","Рисовая запеканка с яблоком","Baked apple rice",{"rice":70,"apple":150},["oven"],"Запекать рис с яблоком и водой под крышкой до мягкости."]]){add(id,slot,items);Object.assign(catalog.at(-1),{title:{ru,en},equipment,steps});}
+
+// Original TastyBudget recipes; no third-party recipe text.
+for (const d of [
+  {
+    "id": "dish-65",
+    "slot": "breakfast",
+    "title": {
+      "ru": "Ржаной хлеб с яйцом и томатом",
+      "en": "Egg and tomato rye toast",
+      "lv": "Rudzu maize ar olu un tomātu"
+    },
+    "items": {
+      "bread": 80,
+      "egg": 120,
+      "tomato": 100
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Отварить яйца 10 минут, очистить, нарезать и выложить на хлеб с томатом."
+  },
+  {
+    "id": "dish-66",
+    "slot": "breakfast",
+    "title": {
+      "ru": "Овсянка с йогуртом и бананом",
+      "en": "Banana overnight oats",
+      "lv": "Auzu pārslas ar banānu un jogurtu"
+    },
+    "items": {
+      "oats": 60,
+      "yogurt": 180,
+      "banana": 100
+    },
+    "equipment": [],
+    "steps": "Смешать хлопья с йогуртом, оставить в холодильнике на ночь, утром добавить банан."
+  },
+  {
+    "id": "dish-67",
+    "slot": "breakfast",
+    "title": {
+      "ru": "Яблочные овсяные оладьи",
+      "en": "Apple oat fritters",
+      "lv": "Ābolu un auzu pankūkas"
+    },
+    "items": {
+      "oats": 60,
+      "apple": 120,
+      "egg": 60,
+      "oil": 8
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Натереть яблоко, смешать с яйцом и хлопьями, оставить на 10 минут, жарить небольшие оладьи по 3 минуты с каждой стороны до готовности."
+  },
+  {
+    "id": "dish-68",
+    "slot": "breakfast",
+    "title": {
+      "ru": "Омлет с горошком",
+      "en": "Pea omelette",
+      "lv": "Omlete ar zirņiem"
+    },
+    "items": {
+      "egg": 120,
+      "peas": 80,
+      "milk": 40,
+      "oil": 5
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Прогреть готовый горошек в масле, залить взбитыми яйцами с молоком, готовить под крышкой до полного схватывания."
+  },
+  {
+    "id": "dish-69",
+    "slot": "breakfast",
+    "title": {
+      "ru": "Горячие яблочные гренки",
+      "en": "Apple French toast",
+      "lv": "Ābolu grauzdiņi"
+    },
+    "items": {
+      "bread": 80,
+      "apple": 120,
+      "egg": 60,
+      "milk": 40,
+      "oil": 8
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Обмакнуть хлеб в яйцо с молоком, обжарить с обеих сторон до готовности; отдельно потушить яблоко 5 минут и выложить сверху."
+  },
+  {
+    "id": "dish-70",
+    "slot": "breakfast",
+    "title": {
+      "ru": "Запечённый банан с овсянкой",
+      "en": "Baked banana oats",
+      "lv": "Ceptas auzu pārslas ar banānu"
+    },
+    "items": {
+      "banana": 120,
+      "oats": 70,
+      "milk": 150
+    },
+    "equipment": [
+      "oven"
+    ],
+    "steps": "Размять банан, смешать с молоком и хлопьями, запекать в форме при 180 °C около 25 минут."
+  },
+  {
+    "id": "dish-71",
+    "slot": "breakfast",
+    "title": {
+      "ru": "Тост с фасолевой пастой",
+      "en": "Bean spread toast",
+      "lv": "Maize ar pupiņu smēriņu"
+    },
+    "items": {
+      "bread": 100,
+      "beans": 120,
+      "oil": 8,
+      "tomato": 80
+    },
+    "equipment": [],
+    "steps": "Размять промытую консервированную фасоль с маслом, намазать на хлеб и добавить томат."
+  },
+  {
+    "id": "dish-72",
+    "slot": "breakfast",
+    "title": {
+      "ru": "Рисовая запеканка с бананом",
+      "en": "Banana rice bake",
+      "lv": "Rīsu sacepums ar banānu"
+    },
+    "items": {
+      "rice": 70,
+      "banana": 120,
+      "milk": 220,
+      "egg": 60
+    },
+    "equipment": [
+      "oven"
+    ],
+    "steps": "Рис запекать с молоком под крышкой при 180 °C до мягкости, вмешать банан и яйцо, запекать без крышки до схватывания."
+  },
+  {
+    "id": "dish-73",
+    "slot": "breakfast",
+    "title": {
+      "ru": "Морковно-яблочная овсянка",
+      "en": "Carrot apple oatmeal",
+      "lv": "Auzu putra ar burkānu un ābolu"
+    },
+    "items": {
+      "oats": 65,
+      "carrot": 60,
+      "apple": 100,
+      "milk": 200
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Натереть морковь, варить с молоком и хлопьями 8–10 минут, добавить тёртое яблоко."
+  },
+  {
+    "id": "dish-74",
+    "slot": "breakfast",
+    "title": {
+      "ru": "Яичный салат на хлебе",
+      "en": "Egg salad sandwich",
+      "lv": "Maize ar olu salātiem"
+    },
+    "items": {
+      "egg": 120,
+      "bread": 90,
+      "yogurt": 40,
+      "onion": 10
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Отварить яйца 10 минут, остудить, измельчить с луком и йогуртом, выложить на хлеб."
+  },
+  {
+    "id": "dish-75",
+    "slot": "main",
+    "title": {
+      "ru": "Запечённая курица с капустой",
+      "en": "Roast chicken and cabbage",
+      "lv": "Cepta vista ar kāpostiem"
+    },
+    "items": {
+      "chicken": 160,
+      "cabbage": 220,
+      "carrot": 80,
+      "oil": 10
+    },
+    "equipment": [
+      "oven"
+    ],
+    "steps": "Нарезать овощи, смешать с маслом, сверху положить курицу; запекать при 200 °C до мягкости овощей и 74 °C внутри курицы."
+  },
+  {
+    "id": "dish-76",
+    "slot": "main",
+    "title": {
+      "ru": "Рыба с морковью в духовке",
+      "en": "Oven fish with carrots",
+      "lv": "Cepta zivs ar burkāniem"
+    },
+    "items": {
+      "fish": 160,
+      "carrot": 150,
+      "potato": 200,
+      "oil": 10
+    },
+    "equipment": [
+      "oven"
+    ],
+    "steps": "Картофель и морковь запекать при 200 °C 25 минут, добавить рыбу и готовить до 63 °C внутри."
+  },
+  {
+    "id": "dish-77",
+    "slot": "main",
+    "title": {
+      "ru": "Картофельная запеканка с яйцом",
+      "en": "Potato egg casserole",
+      "lv": "Kartupeļu un olu sacepums"
+    },
+    "items": {
+      "potato": 250,
+      "egg": 120,
+      "milk": 80,
+      "oil": 8
+    },
+    "equipment": [
+      "oven"
+    ],
+    "steps": "Тонко нарезать картофель, запекать с маслом под крышкой до мягкости, залить яйцами с молоком и запекать до схватывания."
+  },
+  {
+    "id": "dish-78",
+    "slot": "main",
+    "title": {
+      "ru": "Капустные оладьи",
+      "en": "Cabbage fritters",
+      "lv": "Kāpostu pankūkas"
+    },
+    "items": {
+      "cabbage": 220,
+      "egg": 120,
+      "oats": 40,
+      "oil": 12
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Мелко нашинковать капусту, смешать с яйцами и хлопьями, оставить на 10 минут, жарить тонкие оладьи до готовности."
+  },
+  {
+    "id": "dish-79",
+    "slot": "main",
+    "title": {
+      "ru": "Чечевичные котлеты",
+      "en": "Lentil patties",
+      "lv": "Lēcu kotletes"
+    },
+    "items": {
+      "lentils": 100,
+      "oats": 40,
+      "onion": 40,
+      "oil": 12
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Отварить чечевицу до мягкости, слить воду, размять с луком и хлопьями, сформировать котлеты и обжарить."
+  },
+  {
+    "id": "dish-80",
+    "slot": "main",
+    "title": {
+      "ru": "Фасолевые котлеты",
+      "en": "Bean patties",
+      "lv": "Pupiņu kotletes"
+    },
+    "items": {
+      "beans": 200,
+      "oats": 45,
+      "onion": 40,
+      "oil": 12
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Размять промытую консервированную фасоль, добавить лук и хлопья, сформировать котлеты, обжарить до румяной корочки."
+  },
+  {
+    "id": "dish-81",
+    "slot": "main",
+    "title": {
+      "ru": "Гречка с чечевицей",
+      "en": "Buckwheat and lentils",
+      "lv": "Griķi ar lēcām"
+    },
+    "items": {
+      "buckwheat": 75,
+      "lentils": 65,
+      "onion": 40,
+      "carrot": 80,
+      "oil": 10
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Отдельно отварить гречку и чечевицу по инструкции, обжарить лук и морковь, соединить и прогреть."
+  },
+  {
+    "id": "dish-82",
+    "slot": "main",
+    "title": {
+      "ru": "Куриный суп с макаронами",
+      "en": "Chicken noodle soup",
+      "lv": "Vistas zupa ar makaroniem"
+    },
+    "items": {
+      "chicken": 130,
+      "pasta": 60,
+      "carrot": 80,
+      "onion": 40
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Варить курицу с луком и морковью до 74 °C внутри, добавить макароны и варить по инструкции."
+  },
+  {
+    "id": "dish-83",
+    "slot": "main",
+    "title": {
+      "ru": "Картофельный суп с молоком",
+      "en": "Creamy potato soup",
+      "lv": "Kartupeļu zupa ar pienu"
+    },
+    "items": {
+      "potato": 250,
+      "carrot": 80,
+      "milk": 150,
+      "onion": 40
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Отварить нарезанные овощи в небольшом количестве воды, размять, добавить молоко и прогреть."
+  },
+  {
+    "id": "dish-84",
+    "slot": "main",
+    "title": {
+      "ru": "Морковно-чечевичный суп-пюре",
+      "en": "Carrot lentil soup",
+      "lv": "Burkānu un lēcu biezzupa"
+    },
+    "items": {
+      "carrot": 200,
+      "lentils": 80,
+      "onion": 40,
+      "oil": 8
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Потушить лук в масле, добавить морковь, чечевицу и воду, варить до мягкости, размять."
+  },
+  {
+    "id": "dish-85",
+    "slot": "main",
+    "title": {
+      "ru": "Рисовая запеканка с рыбой",
+      "en": "Fish rice casserole",
+      "lv": "Rīsu un zivju sacepums"
+    },
+    "items": {
+      "rice": 80,
+      "fish": 150,
+      "milk": 100,
+      "egg": 60
+    },
+    "equipment": [
+      "oven"
+    ],
+    "steps": "Запечь рис с водой под крышкой до мягкости, добавить кусочки рыбы и смесь яйца с молоком, запекать до готовности яйца и рыбы (63 °C)."
+  },
+  {
+    "id": "dish-86",
+    "slot": "main",
+    "title": {
+      "ru": "Паста с горошком и яйцом",
+      "en": "Pea and egg pasta",
+      "lv": "Makaroni ar zirņiem un olu"
+    },
+    "items": {
+      "pasta": 90,
+      "peas": 120,
+      "egg": 120,
+      "oil": 8
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Отварить макароны, отдельно приготовить яйца до схватывания, добавить горошек и макароны, перемешать."
+  },
+  {
+    "id": "dish-87",
+    "slot": "main",
+    "title": {
+      "ru": "Макароны с тушёной капустой",
+      "en": "Cabbage pasta",
+      "lv": "Makaroni ar sautētiem kāpostiem"
+    },
+    "items": {
+      "pasta": 90,
+      "cabbage": 200,
+      "onion": 50,
+      "oil": 10
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Отварить макароны, потушить нашинкованную капусту с луком и маслом до мягкости, соединить."
+  },
+  {
+    "id": "dish-88",
+    "slot": "main",
+    "title": {
+      "ru": "Картофель с фасолью в томате",
+      "en": "Tomato bean potatoes",
+      "lv": "Kartupeļi ar pupiņām tomātu mērcē"
+    },
+    "items": {
+      "potato": 250,
+      "beans": 160,
+      "tomato": 150,
+      "onion": 40,
+      "oil": 10
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Отварить картофель, потушить лук и томаты 10 минут, добавить промытую фасоль и картофель, прогреть."
+  },
+  {
+    "id": "dish-89",
+    "slot": "main",
+    "title": {
+      "ru": "Рис с капустой и чечевицей",
+      "en": "Cabbage lentil rice",
+      "lv": "Rīsi ar kāpostiem un lēcām"
+    },
+    "items": {
+      "rice": 70,
+      "cabbage": 180,
+      "lentils": 60,
+      "oil": 10
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Отварить рис и чечевицу отдельно, потушить капусту с маслом и водой, соединить."
+  },
+  {
+    "id": "dish-90",
+    "slot": "main",
+    "title": {
+      "ru": "Куриные котлеты с овсянкой",
+      "en": "Chicken oat patties",
+      "lv": "Vistas un auzu kotletes"
+    },
+    "items": {
+      "chicken": 160,
+      "oats": 40,
+      "egg": 60,
+      "onion": 30,
+      "oil": 10
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Мелко порубить курицу, смешать с яйцом, луком и хлопьями, сформировать котлеты и жарить до 74 °C внутри."
+  },
+  {
+    "id": "dish-91",
+    "slot": "main",
+    "title": {
+      "ru": "Рыбные котлеты с картофелем",
+      "en": "Fish potato cakes",
+      "lv": "Zivju un kartupeļu kotletes"
+    },
+    "items": {
+      "fish": 150,
+      "potato": 180,
+      "egg": 60,
+      "oil": 12
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Отварить картофель и рыбу до готовности, размять, смешать с яйцом, сформировать котлеты и обжарить до схватывания яйца."
+  },
+  {
+    "id": "dish-92",
+    "slot": "main",
+    "title": {
+      "ru": "Гороховое пюре с луком",
+      "en": "Pea mash with onions",
+      "lv": "Zirņu biezenis ar sīpoliem"
+    },
+    "items": {
+      "peas": 250,
+      "potato": 150,
+      "onion": 50,
+      "oil": 10
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Отварить картофель, добавить готовый горошек, прогреть и размять; подать с обжаренным луком."
+  },
+  {
+    "id": "dish-93",
+    "slot": "main",
+    "title": {
+      "ru": "Тёплый салат из гречки и фасоли",
+      "en": "Warm buckwheat bean salad",
+      "lv": "Silti griķu un pupiņu salāti"
+    },
+    "items": {
+      "buckwheat": 80,
+      "beans": 150,
+      "tomato": 100,
+      "oil": 10
+    },
+    "equipment": [
+      "stove"
+    ],
+    "steps": "Отварить гречку, добавить промытую фасоль, нарезанный томат и масло, перемешать."
+  },
+  {
+    "id": "dish-94",
+    "slot": "main",
+    "title": {
+      "ru": "Салат из яблока и горошка",
+      "en": "Apple pea salad",
+      "lv": "Ābolu un zirņu salāti"
+    },
+    "items": {
+      "apple": 120,
+      "peas": 180,
+      "carrot": 80,
+      "yogurt": 80
+    },
+    "equipment": [],
+    "steps": "Натереть морковь, нарезать яблоко, добавить готовый горошек и йогурт."
+  },
+  {
+    "id": "dish-95",
+    "slot": "main",
+    "title": {
+      "ru": "Холодный томатный суп с йогуртом",
+      "en": "Cold tomato yogurt soup",
+      "lv": "Aukstā tomātu un jogurta zupa"
+    },
+    "items": {
+      "tomato": 250,
+      "yogurt": 180,
+      "bread": 80,
+      "onion": 15
+    },
+    "equipment": [],
+    "steps": "Мелко нарезать томаты и лук, смешать с йогуртом и небольшим количеством холодной воды, подать с хлебом."
+  },
+  {
+    "id": "dish-96",
+    "slot": "main",
+    "title": {
+      "ru": "Салат из фасоли с яблоком",
+      "en": "Bean apple salad",
+      "lv": "Pupiņu un ābolu salāti"
+    },
+    "items": {
+      "beans": 200,
+      "apple": 100,
+      "cabbage": 100,
+      "oil": 10
+    },
+    "equipment": [],
+    "steps": "Промыть фасоль, нашинковать капусту, нарезать яблоко и перемешать с маслом."
+  },
+  {
+    "id": "dish-97",
+    "slot": "main",
+    "title": {
+      "ru": "Картофель с яйцом в микроволновке",
+      "en": "Microwave potato and egg bowl",
+      "lv": "Kartupeļi ar olu mikroviļņu krāsnī"
+    },
+    "items": {
+      "potato": 250,
+      "egg": 120,
+      "oil": 8
+    },
+    "equipment": [
+      "microwave"
+    ],
+    "steps": "Нарезать картофель кубиками, готовить с водой под неплотной крышкой до мягкости. Слить воду, добавить взбитые яйца и масло, готовить короткими интервалами, перемешивая, до полного схватывания."
+  },
+  {
+    "id": "dish-98",
+    "slot": "main",
+    "title": {
+      "ru": "Чечевица с морковью в микроволновке",
+      "en": "Microwave lentils and carrots",
+      "lv": "Lēcas ar burkāniem mikroviļņu krāsnī"
+    },
+    "items": {
+      "lentils": 100,
+      "carrot": 120,
+      "oil": 10
+    },
+    "equipment": [
+      "microwave"
+    ],
+    "steps": "Промыть красную чечевицу, добавить мелко нарезанную морковь и воду в глубокую подходящую посуду, готовить под неплотной крышкой до мягкости, доливая воду при необходимости."
+  },
+  {
+    "id": "dish-99",
+    "slot": "main",
+    "title": {
+      "ru": "Запечённая капуста с фасолью",
+      "en": "Roasted cabbage and beans",
+      "lv": "Cepti kāposti ar pupiņām"
+    },
+    "items": {
+      "cabbage": 250,
+      "beans": 180,
+      "oil": 12,
+      "onion": 40
+    },
+    "equipment": [
+      "oven"
+    ],
+    "steps": "Нарезать капусту и лук, смешать с маслом, запекать при 200 °C до мягкости, добавить готовую фасоль на последние 10 минут."
+  },
+  {
+    "id": "dish-100",
+    "slot": "main",
+    "title": {
+      "ru": "Овощная запеканка с гречкой",
+      "en": "Buckwheat vegetable bake",
+      "lv": "Griķu un dārzeņu sacepums"
+    },
+    "items": {
+      "buckwheat": 80,
+      "carrot": 100,
+      "cabbage": 150,
+      "oil": 10
+    },
+    "equipment": [
+      "oven"
+    ],
+    "steps": "Промыть гречку, смешать с нарезанными овощами и водой по инструкции крупы, запекать под крышкой при 190 °C до мягкости."
+  }
+]) { add(d.id,d.slot,d.items); Object.assign(catalog.at(-1),d); }
