@@ -11,18 +11,18 @@ export const catalog=[];
 const add=(id,slot,items)=>catalog.push({id,slot,items,allergens:[...new Set(Object.keys(items).flatMap(k=>allergens[k]||[]))],tags:Object.keys(items).some(k=>['chicken','fish'].includes(k))?[]:Object.keys(items).some(k=>['milk','yogurt','egg'].includes(k))?['vegetarian']:['vegetarian','vegan']});
 for(const grain of ['oats','rice','buckwheat'])for(const fruit of ['apple','banana'])for(const liquid of ['milk','water','yogurt'])add(grain+'-'+fruit+'-'+liquid,'breakfast',{[grain]:75,[fruit]:100,...(liquid==='water'?{}:{[liquid]:180})});
 for(const grain of ['rice','potato','pasta','buckwheat'])for(const protein of ['lentils','beans','chicken','fish','peas','egg'])for(const veg of ['carrot','cabbage','tomato','onion'])add(grain+'-'+protein+'-'+veg,'main',{[grain]:grain==='potato'?250:100,[protein]:protein==='chicken'||protein==='fish'?150:90,[veg]:120,oil:10});
-export function familyPlan({members,days,budget,pantry={},offers,stores,maxStores=2}){
+export function familyPlan({members,days,budget,pantry={},offers,stores,maxStores=2,meals={breakfast:'family',lunch:'family',dinner:'family'},likes=[],dislikes=[],equipment=['stove']}){
 if(!members.length||!stores.length||!Number.isInteger(days)||days<1||days>7||!Number.isFinite(budget)||budget<0)return {status:'invalid'};
 if(members.some(m=>m.age<3||!Number.isFinite(m.portion)||m.portion<=0||m.portion>2))return {status:'unsupported'};
-const allowed=catalog.filter(r=>members.every(m=>!(m.allergies||[]).some(a=>r.allergens.includes(a))&&!(m.excluded||[]).some(a=>Object.hasOwn(r.items,a))&&(!m.diet||m.diet==='any'||r.tags.includes(m.diet))));
-const portions=members.reduce((s,m)=>s+m.portion,0);
-const pools=['breakfast','main'].map(slot=>allowed.filter(r=>r.slot===slot));if(pools.some(p=>!p.length))return {status:'noRecipes'};
+const allowed=catalog.filter(r=>!dislikes.includes(r.id)&&equipment.includes('stove')&&members.every(m=>!(m.allergies||[]).some(a=>r.allergens.includes(a))&&!(m.excluded||[]).some(a=>Object.hasOwn(r.items,a))&&(!m.diet||m.diet==='any'||(m.diet==='pescatarian'?!Object.hasOwn(r.items,'chicken'):r.tags.includes(m.diet)))));
+const portions=members.reduce((s,m)=>s+m.portion,0); const slots=Object.entries(meals).filter(([k,v])=>v==='family'||v==='solo'); if(!slots.length)return {status:'invalid'};
+const pools=['breakfast','main'].map(slot=>allowed.filter(r=>r.slot===slot));if(slots.some(([k])=>!pools[k==='breakfast'?0:1].length))return {status:'noRecipes'};
 const cost=r=>Object.entries(r.items).reduce((s,[id,g])=>s+Math.min(...offers.filter(o=>o.id===id&&stores.includes(o.store)).map(o=>o.cents/o.pack))*g*portions,0);
-for(const p of pools)p.sort((a,b)=>cost(a)-cost(b));
+for(const p of pools)p.sort((a,b)=>Number(likes.includes(b.id))-Number(likes.includes(a.id))||cost(a)-cost(b));
 let best=null, cheapest=null;
-for(let width=1;width<=Math.min(12,pools[0].length,pools[1].length);width++){
-const menu=Array.from({length:days},(_,i)=>[pools[0][i%width],pools[1][(2*i)%width],pools[1][(2*i+1)%width]]);
-const need={};for(const day of menu)for(const recipe of day)for(const [id,g] of Object.entries(recipe.items))need[id]=(need[id]||0)+g*portions;
+for(let width=1;width<=Math.min(12,...slots.map(([k])=>pools[k==='breakfast'?0:1].length));width++){
+const menu=Array.from({length:days},(_,i)=>slots.map(([k,v],j)=>({...pools[k==='breakfast'?0:1][(i*slots.length+j)%width],meal:k,portions:v==='solo'?members[0].portion:portions})));
+const need={};for(const day of menu)for(const recipe of day)for(const [id,g] of Object.entries(recipe.items))need[id]=(need[id]||0)+g*recipe.portions;
 for(const id in need)need[id]=Math.max(0,Math.ceil(need[id]-(pantry[id]||0)));
 const basket=optimize(need,offers,stores,maxStores);if(!basket)continue;
 const candidate={menu,need,basket,variety:new Set(menu.flat().map(r=>r.id)).size};if(!cheapest||basket.total<cheapest.basket.total)cheapest=candidate;
